@@ -4,7 +4,7 @@ Aplicación Android nativa desarrollada en Java. Este proyecto vive en una carpe
 
 ## Qué permite hacer
 
-La versión revisada permite iniciar sesión y consultar el panel, los productos, los clientes y las facturas de una cuenta existente mediante la API REST de FactuFlash. El registro deriva al formulario web. Desde Android no se emiten, editan ni eliminan facturas.
+La app implementa el acceso y las pantallas del panel, productos, clientes y facturas mediante la API REST de FactuFlash. El registro deriva al formulario web. Desde Android no se emiten, editan ni eliminan facturas. La conexión de extremo a extremo todavía tiene una falla de autenticación local pendiente, detallada en `docs/VALIDACION.md`.
 
 La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo incluido en `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro del APK; no es una foto que suba el usuario.
 
@@ -12,7 +12,7 @@ La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo in
 
 [Descargar APK de evaluación en español](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 
-Es una compilación de depuración, apta para instalar y revisar en un dispositivo con Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. No es una versión de tienda ni está firmada para distribución. No había teléfono ni emulador conectado al preparar esta entrega; la instalación y la prueba visual en un dispositivo siguen pendientes.
+Es una compilación de depuración para Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. No es una versión de tienda ni está firmada para distribución. La instalación y la revisión en un teléfono físico siguen pendientes.
 
 Para compilar de nuevo desde PowerShell:
 
@@ -32,7 +32,7 @@ Las credenciales de prueba de integración son solo para la base SQLite local ai
 
 ## Verificación registrada
 
-La compilación local terminó correctamente el 4 de diciembre de 2026. Gradle completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` después de traducir las etiquetas visibles. El APK publicado coincide con la copia local en tamaño y SHA-256. No había teléfono ni emulador conectado; por eso la instalación y la prueba visual siguen pendientes. El detalle está en `docs/VALIDACION.md`.
+La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` el 4 de diciembre de 2026. El APK publicado coincide con la copia local en tamaño y SHA-256. Ese día también se ejecutaron tres pruebas instrumentadas contra el backend local: una terminó correctamente y dos fallaron. La respuesta de inicio de sesión no cumplió el modelo esperado por la app y la prueba de pantallas no llegó al panel. No se verificó una cuenta real ni el servicio de producción. El detalle y los pendientes están en `docs/VALIDACION.md`.
 
 ## Repositorio
 
