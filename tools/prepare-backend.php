@@ -1,6 +1,6 @@
 <?php
 $database = getenv('DB_DATABASE') ?: '';
-$normalizedDatabase = str_replace('\\\\', '/', $database);
+$normalizedDatabase = str_replace(chr(92), '/', $database);
 if (!str_ends_with($normalizedDatabase, '/factuflashmovil/.tools/mobile-test.sqlite')) {
     throw new RuntimeException('La prueba se detuvo porque DB_DATABASE no apunta a la SQLite temporal.');
 }
@@ -20,7 +20,7 @@ $app = require $base.'/bootstrap/app.php';
 $app->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();
 
 $connection = config('database.default');
-$configuredDatabase = str_replace('\\\\', '/', (string) config('database.connections.sqlite.database'));
+$configuredDatabase = str_replace(chr(92), '/', (string) config('database.connections.sqlite.database'));
 if ($connection !== 'sqlite' || $configuredDatabase !== $normalizedDatabase) {
     throw new RuntimeException('Base de prueba incorrecta: conexión='.$connection.'; archivo='.$configuredDatabase);
 }
