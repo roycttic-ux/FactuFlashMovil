@@ -29,7 +29,7 @@ El CI comprobó que el cliente serialice ese campo y que la API acepte la solici
 - Completar Turnstile desde la pantalla móvil y entrar con una cuenta autorizada para la evaluación.
 - Revisar el acceso contra el servidor de producción con su configuración real.
 
-Los intentos instrumentados anteriores no completaron el arranque del emulador de GitHub Actions: Android perdió servicios del sistema antes de ejecutar las pruebas. No se toma ese fallo del emulador como resultado sobre la app. El APK adjunto al run 22 se compiló con la URL y la clave pública predeterminadas; aún no se instaló ni probó en un dispositivo.
+El repositorio conserva en `docs/android-integration-result.txt` una salida guardada que informa `OK (3 tests)`. Esa salida no indica el dispositivo, el APK ni la fecha de ejecución y las pruebas no recorren el WebView de Turnstile que ahora usa el acceso. En intentos posteriores de GitHub Actions, el emulador no llegó a iniciar. La ejecución 22, en cambio, sí completó compilación, pruebas unitarias, lint y el recorrido automatizado de la API, pero no ejecutó esas pruebas instrumentadas. El APK del run 22 se compiló con la URL y la clave pública predeterminadas; falta instalarlo y probarlo en un dispositivo.
 
 ## Alcance móvil
 
