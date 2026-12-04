@@ -69,7 +69,7 @@ public class LaravelIntegrationTest {
         awaitText("No hay registros. Toca para actualizar.");
         androidx.test.espresso.Espresso.pressBack();
         onView(withId(R.id.btnLogout)).perform(click());
-        awaitText("Ingresar al Sistema");
+        onView(withId(R.id.btnLogin)).check(matches(isDisplayed()));
         assertEquals("",context.getSharedPreferences("factuflash_prefs",Context.MODE_PRIVATE).getString("token",""));
         onView(withId(R.id.btnRegister)).perform(scrollTo(),click());
         awaitText("Abrir registro seguro");
