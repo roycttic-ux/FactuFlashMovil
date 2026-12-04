@@ -14,7 +14,7 @@ public class LoginRequestTest {
         String json = new Gson().toJson(
                 new LoginRequest("ulises@example.test", "clave-de-prueba", "token-turnstile")
         );
-        JsonObject payload = JsonParser.parseString(json).getAsJsonObject();
+        JsonObject payload = new JsonParser().parse(json).getAsJsonObject();
 
         assertEquals("ulises@example.test", payload.get("email").getAsString());
         assertEquals("clave-de-prueba", payload.get("password").getAsString());
