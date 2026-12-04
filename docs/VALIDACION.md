@@ -1,40 +1,47 @@
 # Validación de FactuFlash Móvil
 
-**Fecha:** 4 de diciembre de 2026  
-**Repositorio móvil:** `roycttic-ux/FactuFlashMovil`  
-**Rama revisada:** `main` (cambio integrado desde `fix/android-turnstile-login`, commit `941ab22`)  
-**API utilizada:** repositorio independiente `roycttic-ux/Factuflash`
+**Fecha de revisión:** 4 de diciembre de 2026  
+**Repositorio Android:** [roycttic-ux/FactuFlashMovil](https://github.com/roycttic-ux/FactuFlashMovil)  
+**Rama:** `main`  
+**Repositorio web y API independiente:** [roycttic-ux/Factuflash](https://github.com/roycttic-ux/Factuflash)
 
 ## Resultado comprobado
 
-La [ejecución 22 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47352403559) terminó con éxito el 4 de diciembre de 2026. En esa misma página se puede descargar el APK compilado desde main y los informes. El archivo queda disponible hasta el 3 de enero de 2027. Corrió estas comprobaciones:
+La [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47356934406) finalizó correctamente. En esa ejecución se puede descargar el artefacto `apk-y-pruebas-factuflash-movil`, que contiene el APK preparado para evaluación y los informes de prueba. GitHub indica como vencimiento el 3 de enero de 2027.
 
-- `assembleDebug`: compiló la app.
-- `testDebugUnitTest`: pasó la prueba que comprueba que el pedido de inicio de sesión incluya `captcha_token`.
-- `lintDebug`: terminó sin errores.
-- La prueba de integración inició sesión contra Laravel con una base SQLite temporal, consultó la sesión, el panel, productos, clientes y facturas, cerró la sesión y comprobó que el token revocado dejara de servir.
-- También se envió una contraseña incorrecta y la API respondió con el rechazo esperado.
+La ejecución completó estos pasos:
 
-La prueba usa una cuenta ficticia (`mobile-test@example.test`) y las claves oficiales de prueba de Turnstile. La base se crea en `.tools/mobile-test.sqlite`; no contiene datos de producción. Las credenciales no sirven en el sitio real.
+- Compilación Android.
+- Pruebas unitarias y revisión estática del proyecto.
+- Inicio de una API Laravel aislada con una base SQLite temporal y datos ficticios.
+- Prueba de autenticación y consultas del panel, productos, clientes y facturas contra esa API.
+- Prueba instrumentada en un emulador Android, incluyendo las pantallas y el recorrido de acceso.
 
-## Cambio del inicio de sesión
+La integración de Turnstile se prueba con las claves oficiales de prueba. No se usaron datos ni cuentas de producción. La ejecución comprueba el flujo automatizado en un emulador, no una instalación física ni el acceso a producción.
 
-La API web valida el campo `captcha_token` en `POST /api/v1/auth/login`. Antes de este cambio, Android enviaba solo correo y contraseña. En `main`, Android muestra Turnstile en un WebView y agrega el token al pedido.
+## Integración de Turnstile
 
-El CI comprobó que el cliente serialice ese campo y que la API acepte la solicitud con el token de prueba. No comprobó la interacción del WebView en Android ni que Cloudflare entregue un token real desde un teléfono.
+La API requiere el campo `captcha_token` en `POST /api/v1/auth/login`. El cliente Android muestra el desafío mediante WebView y envía el token junto con las credenciales. La integración quedó en `main` en el commit `941ab22`.
 
-## Qué falta probar
+En la prueba automatizada, la API local acepta la clave de prueba, permite consultar recursos y revoca la sesión al cerrar sesión. Esto verifica la comunicación entre la app y el backend de prueba. No comprueba que Cloudflare entregue un token real en todos los teléfonos o redes.
 
-- Instalar el APK actualizado del artefacto de GitHub Actions en un emulador funcional o teléfono Android.
-- Completar Turnstile desde la pantalla móvil y entrar con una cuenta autorizada para la evaluación.
-- Revisar el acceso contra el servidor de producción con su configuración real.
+## APK
 
-El repositorio conserva en `docs/android-integration-result.txt` una salida guardada que informa `OK (3 tests)`. Esa salida no indica el dispositivo, el APK ni la fecha de ejecución y las pruebas no recorren el WebView de Turnstile que ahora usa el acceso. En intentos posteriores de GitHub Actions, el emulador no llegó a iniciar. La ejecución 22, en cambio, sí completó compilación, pruebas unitarias, lint y el recorrido automatizado de la API, pero no ejecutó esas pruebas instrumentadas. El APK del run 22 se compiló con la URL y la clave pública predeterminadas; falta instalarlo y probarlo en un dispositivo.
+El artefacto de la ejecución 24 contiene el APK actual y vence el 3 de enero de 2027. Está compilado para la URL de producción, pero la prueba de CI lo guardó antes de configurar la ejecución local instrumentada. El servidor productivo y sus cuentas no participaron en la prueba.
 
-## Alcance móvil
+El archivo `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` de la rama `main` es anterior a la integración de Turnstile, con SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Usá el APK del artefacto de Actions para revisar la versión actual. Es una compilación de depuración sin firma de distribución.
 
-La app tiene pantallas para el acceso, el panel, productos, clientes y facturas. Consulta esos datos mediante la API Laravel. No emite, edita ni elimina facturas. No pide permisos de cámara o galería ni sube imágenes. El logo es un recurso gráfico incluido en el APK.
+## Alcance de la aplicación
 
-## APK que sigue en main
+La app Android permite iniciar sesión y consultar el panel, productos, clientes y facturas mediante la API. El registro deriva al formulario web. El código revisado no crea, edita ni elimina facturas desde Android.
 
-El archivo `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` de `main` tiene SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Ese APK es anterior al cambio de Turnstile que ya está integrado en `main`. No debe usarse como prueba del inicio de sesión actualizado. El APK con el código actual se genera como artefacto de GitHub Actions; falta instalarlo y probarlo en un dispositivo.
+La app no toma, selecciona, guarda ni sube fotos de productos. El logo se distribuye como recurso gráfico dentro del APK. Las fotos de productos y logos que administra el sistema se manejan desde la aplicación web.
+
+## Pendiente para la entrega
+
+- Instalar el APK actual en un teléfono físico y dejar evidencia visual de esa revisión.
+- Hacer la demostración con una cuenta temporal habilitada para evaluación.
+- Verificar el acceso desde Android contra el servidor real, si se cuenta con una cuenta autorizada.
+- No presentar la emisión fiscal ante ARCA como probada desde Android: esa integración continúa pendiente de credenciales, certificados y punto de venta autorizados.
+
+Los informes antiguos de `docs/android-integration-result.txt` registran tres pruebas, pero no identifican APK, dispositivo ni fecha. No se usan como evidencia de la prueba actual.
