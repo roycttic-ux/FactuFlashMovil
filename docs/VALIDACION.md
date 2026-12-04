@@ -2,28 +2,30 @@
 
 **Fecha:** 4 de diciembre de 2026  
 **Proyecto:** `C:\xampp\htdocs\factuflashmovil`  
-**Versión:** la fuente local existente al momento de la compilación. No se identificó un commit porque esta carpeta todavía no tiene repositorio Git.
+**Código y APK:** commit `c691558` de la rama `main`.
 
-## Resultado de compilación
+## Compilación y comprobaciones
 
-Se ejecutó `./build-local.ps1` con el JDK 21 incluido en `.tools`. Gradle terminó con `BUILD SUCCESSFUL` y ejecutó la tarea de empaquetado `assembleDebug`, además de `testDebugUnitTest` y `lintDebug`.
+Después de traducir las etiquetas visibles de la aplicación, Gradle completó correctamente `assembleDebug`, `testDebugUnitTest` y `lintDebug`.
 
-- APK generado: `dist/FactuFlash-Movil-debug.apk`
-- Tamaño: 7.270.819 bytes
-- Pruebas unitarias: Gradle indicó `UP-TO-DATE`; esta corrida no las volvió a ejecutar porque no detectó cambios en sus entradas.
-- Lint: tarea completada sin bloquear la compilación.
-- Advertencia observada: las herramientas Android avisaron que encontraron un XML SDK versión 4, aunque esta versión solo reconoce hasta la 3. No impidió compilar.
+- **APK:** `releases/FactuFlash-Movil-debug-es-2026-12-04.apk`
+- **Descarga:** https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk
+- **Tamaño:** 7.287.440 bytes.
+- **SHA-256:** `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
+- La descarga remota se comparó con la copia local: mismo tamaño y SHA-256.
+
+El APK es una compilación de depuración para evaluación. No es una versión de tienda ni está firmada para distribución.
 
 ## Lo que no se comprobó
 
-No había teléfono ni emulador Android conectado (`adb devices` no mostró dispositivos). Por eso no se verificaron instalación, pantallas en ejecución, permisos ni conexión con el servidor desde un dispositivo.
+No había un teléfono ni un emulador Android conectado. Quedan pendientes la instalación, la revisión de pantallas en funcionamiento y la conexión desde el dispositivo a una cuenta de evaluación habilitada.
 
-El archivo previo `docs/android-integration-result.txt` registra una ejecución antigua de tres pruebas instrumentadas, pero no se usa como evidencia de esta compilación ni como prueba de producción. La base para esa integración es local, aislada y de prueba.
+El archivo `docs/android-integration-result.txt` contiene un registro anterior de pruebas instrumentadas. No se usa como evidencia de esta compilación ni como prueba de producción. La base de esas pruebas es local y aislada.
 
-## Alcance funcional confirmado en el código
+## Alcance funcional revisado en el código
 
-La app contiene pantallas de acceso, panel, productos, clientes y facturas, y consume endpoints HTTP de la API Laravel. No tiene una función móvil para emitir, editar o eliminar facturas. Tampoco solicita cámara/galería ni sube imágenes de productos.
+La app incluye acceso, panel, productos, clientes y facturas, y consulta la API Laravel. No emite, edita ni elimina facturas. Tampoco solicita cámara o galería ni sube imágenes de productos. El logo está incluido como recurso del APK.
 
-## Próximo control para cerrar
+## Próximo control
 
-Instalar el APK en un Android o emulador, iniciar sesión con una cuenta de evaluación habilitada en el servidor y documentar capturas/resultado y versión del dispositivo. No completar ese resultado hasta ejecutar la prueba.
+Instalar el APK en un teléfono o emulador, iniciar sesión con una cuenta autorizada para la evaluación y documentar el dispositivo, las pantallas y el resultado. Completar ese registro después de ejecutar la prueba.

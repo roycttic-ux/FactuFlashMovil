@@ -26,13 +26,13 @@ La versión `release` no está firmada para distribución. No se creó ni public
 
 ## API y pruebas locales
 
-La app apunta por defecto a `https://factuflash.com.ar/api/v1/`. Para pruebas instrumentadas se puede levantar una instancia aislada del backend con `tools/start-test-backend.ps1` y usar `http://10.0.2.2:8765/api/v1/` desde un emulador. La base SQLite de esas pruebas se crea en `.tools`; no es la base habitual ni la producción.
+La app apunta por defecto a `https://factuflash.com.ar/api/v1/`. Para pruebas instrumentadas se puede levantar un servidor de API aislado con `tools/start-test-backend.ps1` y usar `http://10.0.2.2:8765/api/v1/` desde un emulador. La base SQLite de esas pruebas se crea en `.tools`; no es la base habitual ni la producción.
 
-Las credenciales del fixture de integración son solo para la base SQLite local aislada; no sirven para producción. Consultá el script de pruebas y no publiques contraseñas, tokens, certificados ni datos personales.
+Las credenciales de prueba de integración son solo para la base SQLite local aislada; no sirven para producción. Consultá el script de pruebas y no publiques contraseñas, tokens, certificados ni datos personales.
 
 ## Verificación registrada
 
-La compilación local terminó correctamente el 4 de diciembre de 2026 y generó el APK indicado arriba. Gradle completó `assembleDebug`, `testDebugUnitTest` y `lintDebug`. En esa corrida, algunas tareas de prueba estaban marcadas `UP-TO-DATE` por Gradle. No había teléfono ni emulador conectado; por lo tanto, no se registró una prueba visual ni una instalación en dispositivo. El detalle está en `docs/VALIDACION.md`.
+La compilación local terminó correctamente el 4 de diciembre de 2026. Gradle completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` después de traducir las etiquetas visibles. El APK publicado coincide con la copia local en tamaño y SHA-256. No había teléfono ni emulador conectado; por eso la instalación y la prueba visual siguen pendientes. El detalle está en `docs/VALIDACION.md`.
 
 ## Repositorio
 
