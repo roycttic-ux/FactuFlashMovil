@@ -7,8 +7,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.myapplication.network.ApiClient;
 import com.example.myapplication.network.ApiData;
 import com.example.myapplication.network.ApiService;
@@ -29,7 +27,7 @@ public class LoginActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Si ya hay token, ir al Dashboard directo
+        // Si ya hay token, ir al panel directamente.
         SharedPreferences prefs = getSharedPreferences("factuflash_prefs", MODE_PRIVATE);
         if (!prefs.getString("token", "").trim().isEmpty()) {
             startActivity(new Intent(LoginActivity.this, DashboardActivity.class));
@@ -44,9 +42,8 @@ public class LoginActivity extends BaseActivity {
 
         btnLogin.setOnClickListener(v -> login());
 
-        btnRegister.setOnClickListener(v -> {
-            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
-        });
+        btnRegister.setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
     }
 
     private void login() {
@@ -54,15 +51,31 @@ public class LoginActivity extends BaseActivity {
         String password = etPassword.getText().toString();
 
         if (email.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Por favor completa todos los campos", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Por favor completá todos los campos", Toast.LENGTH_SHORT).show();
             return;
         }
 
         btnLogin.setEnabled(false);
-        btnLogin.setText("Iniciando...");
+        btnLogin.setText("Verificando...");
+        TurnstileDialog.show(this, new TurnstileDialog.Callback() {
+            @Override
+            public void onToken(String token) {
+                submitLogin(email, password, token);
+            }
 
+            @Override
+            public void onCancelled() {
+                if (isFinishing() || isDestroyed()) return;
+                btnLogin.setEnabled(true);
+                btnLogin.setText("Iniciar sesión");
+            }
+        });
+    }
+
+    private void submitLogin(String email, String password, String captchaToken) {
+        btnLogin.setText("Iniciando...");
         ApiService apiService = ApiClient.getClient().create(ApiService.class);
-        Call<AuthResponse> call = track(apiService.login(new LoginRequest(email, password)));
+        Call<AuthResponse> call = track(apiService.login(new LoginRequest(email, password, captchaToken)));
 
         call.enqueue(new Callback<AuthResponse>() {
             @Override
@@ -73,15 +86,15 @@ public class LoginActivity extends BaseActivity {
 
                 if (response.isSuccessful() && response.body() != null && response.body().isValid()) {
                     AuthResponse authResponse = response.body();
-                    
                     SharedPreferences prefs = getSharedPreferences("factuflash_prefs", MODE_PRIVATE);
                     prefs.edit()
-                         .putString("token", authResponse.getToken())
-                         .putString("user_name", authResponse.getUser().getName())
-                         .apply();
-                         
-                    Toast.makeText(LoginActivity.this, "¡Bienvenido " + authResponse.getUser().getName() + "!", Toast.LENGTH_SHORT).show();
-                    
+                            .putString("token", authResponse.getToken())
+                            .putString("user_name", authResponse.getUser().getName())
+                            .apply();
+
+                    Toast.makeText(LoginActivity.this,
+                            "¡Bienvenido " + authResponse.getUser().getName() + "!",
+                            Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(LoginActivity.this, DashboardActivity.class));
                     finish();
                 } else {
@@ -90,11 +103,11 @@ public class LoginActivity extends BaseActivity {
             }
 
             @Override
-            public void onFailure(Call<AuthResponse> call, Throwable t) {
+            public void onFailure(Call<AuthResponse> call, Throwable error) {
                 if (call.isCanceled() || isFinishing() || isDestroyed()) return;
                 btnLogin.setEnabled(true);
                 btnLogin.setText("Iniciar sesión");
-                Toast.makeText(LoginActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, "Error de red: " + error.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
