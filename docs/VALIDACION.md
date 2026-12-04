@@ -2,7 +2,7 @@
 
 **Fecha:** 4 de diciembre de 2026  
 **Repositorio móvil:** `roycttic-ux/FactuFlashMovil`  
-**Rama revisada:** `fix/android-turnstile-login`  
+**Rama revisada:** `main` (cambio integrado desde `fix/android-turnstile-login`, commit `941ab22`)  
 **API utilizada:** repositorio independiente `roycttic-ux/Factuflash`
 
 ## Resultado comprobado
@@ -19,13 +19,13 @@ La prueba usa una cuenta ficticia (`mobile-test@example.test`) y las claves ofic
 
 ## Cambio del inicio de sesión
 
-La API web valida el campo `captcha_token` en `POST /api/v1/auth/login`. Antes de este cambio, Android enviaba solo correo y contraseña. En la rama revisada, Android muestra Turnstile en un WebView y agrega el token al pedido.
+La API web valida el campo `captcha_token` en `POST /api/v1/auth/login`. Antes de este cambio, Android enviaba solo correo y contraseña. En `main`, Android muestra Turnstile en un WebView y agrega el token al pedido.
 
 El CI comprobó que el cliente serialice ese campo y que la API acepte la solicitud con el token de prueba. No comprobó la interacción del WebView en Android ni que Cloudflare entregue un token real desde un teléfono.
 
 ## Qué falta probar
 
-- Instalar un APK compilado desde `fix/android-turnstile-login` en un emulador funcional o teléfono Android.
+- Instalar el APK actualizado del artefacto de GitHub Actions en un emulador funcional o teléfono Android.
 - Completar Turnstile desde la pantalla móvil y entrar con una cuenta autorizada para la evaluación.
 - Revisar el acceso contra el servidor de producción con su configuración real.
 
@@ -37,4 +37,4 @@ La app tiene pantallas para el acceso, el panel, productos, clientes y facturas.
 
 ## APK que sigue en main
 
-El archivo `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` de `main` tiene SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Ese APK es anterior al cambio de Turnstile de esta rama. No debe usarse como prueba del inicio de sesión actualizado. La rama todavía no se integró en `main` ni generó un APK actualizado.
+El archivo `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` de `main` tiene SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Ese APK es anterior al cambio de Turnstile que ya está integrado en `main`. No debe usarse como prueba del inicio de sesión actualizado. El APK con el código actual se genera como artefacto de GitHub Actions; falta instalarlo y probarlo en un dispositivo.
