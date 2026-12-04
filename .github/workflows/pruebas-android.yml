@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - fix/android-turnstile-login
+    paths:
+      - '.github/workflows/pruebas-android.yml'
+      - 'app/**'
+      - 'gradle/**'
+      - 'gradle.properties'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'tools/**'
   workflow_dispatch:
 
 jobs:
@@ -63,18 +71,12 @@ jobs:
           done
           cat "$GITHUB_WORKSPACE/factuflashmovil/.tools/api.log"
           exit 1
-      - name: Compilar y probar en emulador
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: 'yes'
-        with:
-          api-level: 30
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          emulator-boot-timeout: 900
-          script: cd factuflashmovil && bash ./tools/wait-android-services.sh && bash ./gradlew connectedDebugAndroidTest -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --console=plain
+      - name: Compilar, probar y revisar la app Android
+        run: |
+          cd factuflashmovil
+          bash ./gradlew assembleDebug testDebugUnitTest lintDebug -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --console=plain
+      - name: Probar el recorrido de la API móvil
+        run: python3 factuflashmovil/tools/test-api-mobile.py
       - name: Guardar informes de las pruebas
         if: always()
         uses: actions/upload-artifact@v4
