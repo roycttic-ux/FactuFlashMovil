@@ -10,7 +10,7 @@ La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo in
 
 ## APK de esta compilación
 
-[Descargar FactuFlash-Movil-debug.apk](https://github.com/roycttic-ux/FactuFlashMovil/releases/download/debug-2026-12-04/FactuFlash-Movil-debug.apk) · [Ver versión y detalles](https://github.com/roycttic-ux/FactuFlashMovil/releases/tag/debug-2026-12-04).
+[Descargar APK de evaluación en español](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 
 Es una compilación de depuración, apta para instalar y revisar en un dispositivo con Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. No es una versión de tienda ni está firmada para distribución. No había teléfono ni emulador conectado al preparar esta entrega; la instalación y la prueba visual en un dispositivo siguen pendientes.
 
@@ -36,4 +36,4 @@ La compilación local terminó correctamente el 4 de diciembre de 2026 y generó
 
 ## Repositorio
 
-El código móvil se mantiene en un repositorio independiente del sistema web: https://github.com/roycttic-ux/FactuFlashMovil. La rama de entrega es `main`. El APK de depuración se distribuye como prelanzamiento de evaluación; no forma parte del código fuente ni sustituye una versión de producción.
+El código móvil se mantiene en un repositorio independiente del sistema web: https://github.com/roycttic-ux/FactuFlashMovil. La rama de entrega es `main`. El APK de evaluación en español se conserva en `releases/` para que la descarga corresponda al código compilado. Es una compilación de depuración, no una versión de tienda ni de producción.
