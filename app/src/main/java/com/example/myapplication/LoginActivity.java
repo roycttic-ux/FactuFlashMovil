@@ -69,7 +69,7 @@ public class LoginActivity extends BaseActivity {
             public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
                 if (isFinishing() || isDestroyed()) return;
                 btnLogin.setEnabled(true);
-                btnLogin.setText("Ingresar al Sistema");
+                btnLogin.setText("Iniciar sesión");
 
                 if (response.isSuccessful() && response.body() != null && response.body().isValid()) {
                     AuthResponse authResponse = response.body();
@@ -93,7 +93,7 @@ public class LoginActivity extends BaseActivity {
             public void onFailure(Call<AuthResponse> call, Throwable t) {
                 if (call.isCanceled() || isFinishing() || isDestroyed()) return;
                 btnLogin.setEnabled(true);
-                btnLogin.setText("Ingresar al Sistema");
+                btnLogin.setText("Iniciar sesión");
                 Toast.makeText(LoginActivity.this, "Error de red: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });

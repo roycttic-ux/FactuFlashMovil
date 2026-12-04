@@ -71,7 +71,7 @@
             android:layout_height="55dp"
             android:backgroundTint="@color/primary"
             android:textColor="@color/white"
-            android:text="Ingresar al Sistema"
+            android:text="Iniciar sesión"
             android:textStyle="bold" />
 
     </LinearLayout>
