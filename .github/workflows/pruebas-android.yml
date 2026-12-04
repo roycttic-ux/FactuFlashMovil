@@ -1,0 +1,79 @@
+name: Pruebas Android
+
+on:
+  push:
+    branches:
+      - fix/android-turnstile-login
+  workflow_dispatch:
+
+jobs:
+  integracion:
+    name: Compilar y probar la app móvil
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Descargar el repositorio móvil
+        uses: actions/checkout@v4
+      - name: Descargar la API web
+        uses: actions/checkout@v4
+        with:
+          repository: roycttic-ux/Factuflash
+          path: sistemafacturacion
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preparar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, sqlite3, pdo_sqlite, curl, xml, zip, bcmath
+          coverage: none
+      - name: Instalar dependencias de la API
+        working-directory: sistemafacturacion/api
+        run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate --force
+      - name: Preparar base de prueba aislada
+        run: |
+          mkdir -p .tools
+          touch .tools/mobile-test.sqlite
+          echo "DB_CONNECTION=sqlite" >> "$GITHUB_ENV"
+          echo "DB_DATABASE=$GITHUB_WORKSPACE/.tools/mobile-test.sqlite" >> "$GITHUB_ENV"
+          echo "APP_ENV=testing" >> "$GITHUB_ENV"
+          echo "APP_DEBUG=false" >> "$GITHUB_ENV"
+          echo "APP_CONFIG_CACHE=$GITHUB_WORKSPACE/.tools/laravel-test-config.php" >> "$GITHUB_ENV"
+          echo "CACHE_STORE=array" >> "$GITHUB_ENV"
+          echo "SESSION_DRIVER=array" >> "$GITHUB_ENV"
+          echo "LOG_CHANNEL=stderr" >> "$GITHUB_ENV"
+          echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" >> "$GITHUB_ENV"
+          php tools/prepare-backend.php
+      - name: Iniciar API local de prueba
+        run: |
+          cd sistemafacturacion/api
+          php -S 0.0.0.0:8765 -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php > "$GITHUB_WORKSPACE/.tools/api.log" 2>&1 &
+          echo $! > "$GITHUB_WORKSPACE/.tools/api.pid"
+          for attempt in $(seq 1 30); do
+            status=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8765/api/v1/auth/login || true)
+            if [ "$status" = "422" ]; then exit 0; fi
+            sleep 1
+          done
+          cat "$GITHUB_WORKSPACE/.tools/api.log"
+          exit 1
+      - name: Compilar y probar en emulador
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --console=plain
+      - name: Guardar informes de las pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-pruebas-android
+          path: app/build/reports/androidTests/connected/
+          if-no-files-found: ignore
