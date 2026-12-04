@@ -1,33 +1,40 @@
-# Validación local de FactuFlash Móvil
+# Validación de FactuFlash Móvil
 
 **Fecha:** 4 de diciembre de 2026  
-**Proyecto:** `C:\\xampp\\htdocs\\factuflashmovil`  
-**Código y APK publicado:** commit `c691558` de la rama `main`.
+**Repositorio móvil:** `roycttic-ux/FactuFlashMovil`  
+**Rama revisada:** `fix/android-turnstile-login`  
+**API utilizada:** repositorio independiente `roycttic-ux/Factuflash`
 
-## Compilación y comprobaciones
+## Resultado comprobado
 
-La compilación local de evaluación completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` después de traducir las etiquetas visibles.
+La [ejecución 20 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47348732764) terminó con éxito el 4 de diciembre de 2026. Corrió estas comprobaciones:
 
-- **APK publicado:** `releases/FactuFlash-Movil-debug-es-2026-12-04.apk`
-- **Descarga:** https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk
-- **Tamaño:** 7.287.440 bytes.
-- **SHA-256:** `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
-- La descarga remota se comparó con la copia local: mismo tamaño y SHA-256.
+- `assembleDebug`: compiló la app.
+- `testDebugUnitTest`: pasó la prueba que comprueba que el pedido de inicio de sesión incluya `captcha_token`.
+- `lintDebug`: terminó sin errores.
+- La prueba de integración inició sesión contra Laravel con una base SQLite temporal, consultó la sesión, el panel, productos, clientes y facturas, cerró la sesión y comprobó que el token revocado dejara de servir.
+- También se envió una contraseña incorrecta y la API respondió con el rechazo esperado.
 
-El APK es una compilación de depuración para evaluación. No es una versión de tienda ni está firmada para distribución.
+La prueba usa una cuenta ficticia (`mobile-test@example.test`) y las claves oficiales de prueba de Turnstile. La base se crea en `.tools/mobile-test.sqlite`; no contiene datos de producción. Las credenciales no sirven en el sitio real.
 
-## Prueba instrumentada en emulador
+## Cambio del inicio de sesión
 
-El 4 de diciembre se inició el emulador Android y se ejecutaron tres pruebas instrumentadas contra una API local aislada, con una base SQLite separada de producción. Una prueba terminó correctamente y dos fallaron. La autenticación no completó el recorrido esperado y la prueba de pantallas no encontró el panel; no verificó productos, clientes ni facturas desde la interfaz.
+La API web valida el campo `captcha_token` en `POST /api/v1/auth/login`. Antes de este cambio, Android enviaba solo correo y contraseña. En la rama revisada, Android muestra Turnstile en un WebView y agrega el token al pedido.
 
-La revisión del código de ambos repositorios encontró una diferencia concreta en el contrato: la API web exige `captcha_token` en `POST /api/v1/auth/login`, pero la app Android envía únicamente correo y contraseña. La app también espera que la respuesta contenga `token` y un usuario con nombre. Hay que acordar e implementar un flujo compatible antes de afirmar que el acceso móvil funciona con producción. No se desactivó Turnstile ni se cambió la seguridad del servidor para aprobar la prueba.
+El CI comprobó que el cliente serialice ese campo y que la API acepte la solicitud con el token de prueba. No comprobó la interacción del WebView en Android ni que Cloudflare entregue un token real desde un teléfono.
 
-La prueba usó una base SQLite aislada, no datos ni cuentas de producción. El resultado no valida el servicio de producción ni cuentas reales.
+## Qué falta probar
 
-## Alcance funcional revisado en el código
+- Instalar un APK compilado desde `fix/android-turnstile-login` en un emulador funcional o teléfono Android.
+- Completar Turnstile desde la pantalla móvil y entrar con una cuenta autorizada para la evaluación.
+- Revisar el acceso contra el servidor de producción con su configuración real.
 
-La app incluye pantallas para el acceso, el panel, productos, clientes y facturas, y consulta la API Laravel. No emite, edita ni elimina facturas. Tampoco solicita cámara o galería ni sube imágenes de productos. El logo está incluido como recurso del APK.
+Los intentos instrumentados anteriores no completaron el arranque del emulador de GitHub Actions: Android perdió servicios del sistema antes de ejecutar las pruebas. No se toma ese fallo del emulador como resultado sobre la app.
 
-## Pendientes de validación
+## Alcance móvil
 
-Definir el flujo de Turnstile para Android o el mecanismo de autenticación acordado, alinear el contrato de solicitud y respuesta, y repetir las pruebas instrumentadas. Después, instalar el APK actualizado en un teléfono o emulador y probar con una cuenta autorizada para la evaluación. La prueba de interfaz en producción y la revisión en un teléfono físico siguen pendientes.
+La app tiene pantallas para el acceso, el panel, productos, clientes y facturas. Consulta esos datos mediante la API Laravel. No emite, edita ni elimina facturas. No pide permisos de cámara o galería ni sube imágenes. El logo es un recurso gráfico incluido en el APK.
+
+## APK que sigue en main
+
+El archivo `releases/FactuFlash-Movil-debug-es-2026-12-04.apk` de `main` tiene SHA-256 `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`. Ese APK es anterior al cambio de Turnstile de esta rama. No debe usarse como prueba del inicio de sesión actualizado. La rama todavía no se integró en `main` ni generó un APK actualizado.
