@@ -76,7 +76,7 @@ jobs:
       - name: Compilar, probar y revisar la app Android
         run: |
           cd factuflashmovil
-          bash ./gradlew assembleDebug testDebugUnitTest lintDebug -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --max-workers=2 --console=plain
+          bash ./gradlew assembleDebug testDebugUnitTest lintDebug --no-daemon --max-workers=2 --console=plain
       - name: Probar el recorrido de la API móvil
         run: python3 factuflashmovil/tools/test-api-mobile.py
       - name: Mostrar el registro de la API si falla la prueba
@@ -86,6 +86,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: informes-pruebas-android
-          path: factuflashmovil/app/build/reports/androidTests/connected/
-          if-no-files-found: ignore
+          name: apk-y-pruebas-factuflash-movil
+          path: |
+            factuflashmovil/app/build/outputs/apk/debug/app-debug.apk
+            factuflashmovil/app/build/reports/tests/testDebugUnitTest/
+            factuflashmovil/app/build/reports/lint-results-debug.html
+          if-no-files-found: warn
+          retention-days: 30
