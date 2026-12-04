@@ -7,7 +7,7 @@
 
 ## Resultado comprobado
 
-La [ejecución 20 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47348732764) terminó con éxito el 4 de diciembre de 2026. Corrió estas comprobaciones:
+La [ejecución 21 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056) terminó con éxito el 4 de diciembre de 2026. En esa misma página se puede descargar el APK de esta rama y los informes. El archivo queda disponible hasta el 3 de enero de 2027. Corrió estas comprobaciones:
 
 - `assembleDebug`: compiló la app.
 - `testDebugUnitTest`: pasó la prueba que comprueba que el pedido de inicio de sesión incluya `captcha_token`.
@@ -29,7 +29,7 @@ El CI comprobó que el cliente serialice ese campo y que la API acepte la solici
 - Completar Turnstile desde la pantalla móvil y entrar con una cuenta autorizada para la evaluación.
 - Revisar el acceso contra el servidor de producción con su configuración real.
 
-Los intentos instrumentados anteriores no completaron el arranque del emulador de GitHub Actions: Android perdió servicios del sistema antes de ejecutar las pruebas. No se toma ese fallo del emulador como resultado sobre la app.
+Los intentos instrumentados anteriores no completaron el arranque del emulador de GitHub Actions: Android perdió servicios del sistema antes de ejecutar las pruebas. No se toma ese fallo del emulador como resultado sobre la app. El APK adjunto al run 21 se compiló con la URL y la clave pública predeterminadas; aún no se instaló ni probó en un dispositivo.
 
 ## Alcance móvil
 
