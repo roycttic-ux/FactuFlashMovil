@@ -17,7 +17,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 @RunWith(AndroidJUnit4.class)
 public class LaravelIntegrationTest {
-    // Runs only against the isolated Laravel instance, never against production accounts.
+    // Esta suite apunta solamente a la API local y a una base aislada.
     private void requireLocalBackend() {
         assumeTrue(BuildConfig.API_BASE_URL.equals("http://10.0.2.2:8765/api/v1/"));
     }
@@ -33,8 +33,9 @@ public class LaravelIntegrationTest {
     @Test public void actualLaravelAuthenticationAndRevocation() throws Exception {
         requireLocalBackend();
         ApiService api=ApiClient.getClient().create(ApiService.class);
-        assertEquals(422,api.login(new LoginRequest("mobile-test@example.test","incorrecta")).execute().code());
-        retrofit2.Response<AuthResponse> response=api.login(new LoginRequest("mobile-test@example.test","Mobile-Test-2026!")).execute();
+        String captcha="XXXX.DUMMY.TOKEN.XXXX";
+        assertEquals(422,api.login(new LoginRequest("mobile-test@example.test","incorrecta",captcha)).execute().code());
+        retrofit2.Response<AuthResponse> response=api.login(new LoginRequest("mobile-test@example.test","Mobile-Test-2026!",captcha)).execute();
         assertTrue(response.isSuccessful());
         assertTrue(response.body().isValid());
         String token="Bearer "+response.body().getToken();

@@ -9,9 +9,11 @@ $env:DB_CONNECTION='sqlite'
 $env:DB_DATABASE=$database
 $env:APP_ENV='testing'
 $env:APP_DEBUG='false'
+$env:APP_CONFIG_CACHE=(Join-Path $project '.tools/laravel-test-config.php')
 $env:CACHE_STORE='array'
 $env:SESSION_DRIVER='array'
 $env:LOG_CHANNEL='stderr'
+$env:TURNSTILE_SECRET_KEY='1x0000000000000000000000000000000AA'
 & $Php (Join-Path $PSScriptRoot 'prepare-backend.php')
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo preparar la base aislada.' }
 Push-Location (Join-Path $backend 'public')

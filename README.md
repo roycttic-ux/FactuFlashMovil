@@ -1,39 +1,44 @@
 # FactuFlash Móvil
 
-Aplicación Android nativa desarrollada en Java. Este proyecto vive en una carpeta y un repositorio distintos del sistema web. Abrí `factuflashmovil` en Android Studio; no abras `htdocs` como proyecto Android.
+Aplicación Android nativa hecha en Java. El código móvil está en una carpeta y un repositorio separados del sistema web. En Android Studio abrí la carpeta `factuflashmovil`.
 
-## Qué permite hacer
+## Funciones
 
-La app implementa el acceso y las pantallas del panel, productos, clientes y facturas mediante la API REST de FactuFlash. El registro deriva al formulario web. Desde Android no se emiten, editan ni eliminan facturas. La conexión de extremo a extremo todavía tiene una falla de autenticación local pendiente, detallada en `docs/VALIDACION.md`.
+La app incluye pantallas de acceso y consulta del panel, productos, clientes y facturas mediante la API REST. El registro abre el formulario web. Desde Android no se crean, editan ni eliminan facturas. El CI probó el envío del token y el contrato de la API por separado; aún falta probar el WebView y el acceso desde la pantalla en un dispositivo.
 
-La app no permite tomar, elegir, subir ni guardar fotos de productos. El logo incluido en `app/src/main/res/drawable/logo.png` es un recurso gráfico empaquetado dentro del APK; no es una foto que suba el usuario.
+El inicio de sesión de esta rama incorpora la verificación Turnstile que exige la API web. La app la muestra en un WebView y envía el token junto al correo y la contraseña.
 
-## APK de esta compilación
+La app no toma, elige, sube ni guarda fotos de productos. El logo de `app/src/main/res/drawable/logo.png` está incluido dentro del APK.
 
-[Descargar APK de evaluación en español](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
+## APK de evaluación publicado
 
-Es una compilación de depuración para Android 7.0 o superior. Requiere Internet y un usuario habilitado en el servidor. No es una versión de tienda ni está firmada para distribución. La instalación y la revisión en un teléfono físico siguen pendientes.
+[Descargar APK publicado en main](https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk). SHA-256: `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
 
-Para compilar de nuevo desde PowerShell:
+Este APK se compiló antes del cambio de Turnstile que está en la rama `fix/android-turnstile-login`; todavía no incluye ese cambio. Es una compilación de depuración para Android 7.0 o superior, requiere Internet y un usuario habilitado en el servidor. No está firmada para distribución ni publicada en una tienda. Falta instalar la versión actualizada en un teléfono y revisar el acceso desde la interfaz.
+
+## Compilar en Windows
+
+Desde PowerShell, en la carpeta del proyecto:
 
 ```powershell
 ./build-local.ps1
 ```
 
-El script ejecuta `assembleDebug`, `testDebugUnitTest` y `lintDebug`. Usa el JDK 21 local de `.tools` cuando está presente; en otra computadora se necesita JDK 21, Android SDK 36.1 y configurar `local.properties`. Ese archivo local no se incluye en Git.
+El script ejecuta `assembleDebug`, `testDebugUnitTest` y `lintDebug`. Usa el JDK 21 local de `.tools` cuando está presente. En otra computadora se necesita JDK 21, Android SDK 36.1 y un `local.properties` propio; ese archivo no se sube a Git.
 
-La versión `release` no está firmada para distribución. No se creó ni publicó una aplicación en ninguna tienda.
+La versión `release` no está firmada para distribución.
 
-## API y pruebas locales
+## API y pruebas
 
-La app apunta por defecto a `https://factuflash.com.ar/api/v1/`. Para pruebas instrumentadas se puede levantar un servidor de API aislado con `tools/start-test-backend.ps1` y usar `http://10.0.2.2:8765/api/v1/` desde un emulador. La base SQLite de esas pruebas se crea en `.tools`; no es la base habitual ni la producción.
+La app apunta por defecto a `https://factuflash.com.ar/api/v1/`. Para las pruebas locales se puede iniciar una API separada con `tools/start-test-backend.ps1`; desde un emulador se usa `http://10.0.2.2:8765/api/v1/`. La base SQLite se crea dentro de `.tools` y no es la base de producción.
 
-Las credenciales de prueba de integración son solo para la base SQLite local aislada; no sirven para producción. Consultá el script de pruebas y no publiques contraseñas, tokens, certificados ni datos personales.
+El CI de la rama `fix/android-turnstile-login` compila la app, ejecuta las pruebas unitarias y `lint`, y prueba el inicio de sesión y las rutas de la API con una cuenta ficticia y la clave oficial de prueba de Turnstile. [Abrir la ejecución 21](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056). En la parte inferior de esa página, descargá el artefacto `apk-y-pruebas-factuflash-movil` y descomprimilo: allí están el APK y los informes. El archivo vence el 3 de enero de 2027.
 
-## Verificación registrada
+Ese resultado no prueba el WebView de Turnstile en un teléfono, una cuenta real ni el servidor de producción. El registro del alcance y los pendientes está en [docs/VALIDACION.md](docs/VALIDACION.md).
 
-La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` el 4 de diciembre de 2026. El APK publicado coincide con la copia local en tamaño y SHA-256. Ese día también se ejecutaron tres pruebas instrumentadas contra el backend local: una terminó correctamente y dos fallaron. La solicitud de inicio de sesión no obtuvo una respuesta HTTP exitosa; en el código, el cliente móvil no envía `captcha_token`, que la API exige. La prueba de pantallas no llegó al panel. No se verificó una cuenta real ni el servicio de producción. El detalle y los pendientes están en `docs/VALIDACION.md`.
+## Repositorios
 
-## Repositorio
+- Web y API: https://github.com/roycttic-ux/Factuflash
+- Android: https://github.com/roycttic-ux/FactuFlashMovil
 
-El código móvil se mantiene en un repositorio independiente del sistema web: https://github.com/roycttic-ux/FactuFlashMovil. La rama de entrega es `main`. El APK de evaluación en español se conserva en `releases/` para que la descarga corresponda al código compilado. Es una compilación de depuración, no una versión de tienda ni de producción.
+Los cambios de compatibilidad móvil están en `fix/android-turnstile-login`; aún no se integraron en `main`.
