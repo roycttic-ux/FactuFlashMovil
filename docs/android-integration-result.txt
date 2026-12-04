@@ -1,0 +1,9 @@
+
+com.example.myapplication.ExampleInstrumentedTest:.
+com.example.myapplication.LaravelIntegrationTest:..
+
+Time: 29.272
+
+OK (3 tests)
+
+
