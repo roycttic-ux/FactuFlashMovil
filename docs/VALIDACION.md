@@ -1,14 +1,14 @@
 # Validación local de FactuFlash Móvil
 
 **Fecha:** 4 de diciembre de 2026  
-**Proyecto:** `C:\xampp\htdocs\factuflashmovil`  
-**Código y APK:** commit `c691558` de la rama `main`.
+**Proyecto:** `C:\\xampp\\htdocs\\factuflashmovil`  
+**Código y APK publicado:** commit `c691558` de la rama `main`.
 
 ## Compilación y comprobaciones
 
-Después de traducir las etiquetas visibles de la aplicación, Gradle completó correctamente `assembleDebug`, `testDebugUnitTest` y `lintDebug`.
+La compilación local de evaluación completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` después de traducir las etiquetas visibles.
 
-- **APK:** `releases/FactuFlash-Movil-debug-es-2026-12-04.apk`
+- **APK publicado:** `releases/FactuFlash-Movil-debug-es-2026-12-04.apk`
 - **Descarga:** https://raw.githubusercontent.com/roycttic-ux/FactuFlashMovil/main/releases/FactuFlash-Movil-debug-es-2026-12-04.apk
 - **Tamaño:** 7.287.440 bytes.
 - **SHA-256:** `1bd8beb11c5eed1b1dd2120bf2b332028c8e6feaf420e3f837a152d215f71663`.
@@ -16,16 +16,19 @@ Después de traducir las etiquetas visibles de la aplicación, Gradle completó 
 
 El APK es una compilación de depuración para evaluación. No es una versión de tienda ni está firmada para distribución.
 
-## Lo que no se comprobó
+## Prueba instrumentada en emulador
 
-No había un teléfono ni un emulador Android conectado. Quedan pendientes la instalación, la revisión de pantallas en funcionamiento y la conexión desde el dispositivo a una cuenta de evaluación habilitada.
+El 4 de diciembre se inició el emulador Android y se ejecutaron tres pruebas instrumentadas contra una API local aislada, con una base SQLite separada de producción. Una prueba terminó correctamente y dos fallaron:
 
-El archivo `docs/android-integration-result.txt` contiene un registro anterior de pruebas instrumentadas. No se usa como evidencia de esta compilación ni como prueba de producción. La base de esas pruebas es local y aislada.
+- La respuesta de inicio de sesión fue HTTP exitosa, pero el contenido recibido no cumplió el modelo `AuthResponse` que requiere token y nombre de usuario.
+- Como consecuencia, la prueba de pantallas no encontró el panel y quedó en la pantalla de acceso; no verificó productos, clientes ni facturas desde la interfaz.
+
+No se modificó la configuración de red de producción para permitir esta prueba. La causa del contrato entre la respuesta de autenticación local y el modelo móvil sigue pendiente de corregir y volver a probar. Estos resultados no demuestran funcionamiento de cuentas reales ni de producción.
 
 ## Alcance funcional revisado en el código
 
 La app incluye acceso, panel, productos, clientes y facturas, y consulta la API Laravel. No emite, edita ni elimina facturas. Tampoco solicita cámara o galería ni sube imágenes de productos. El logo está incluido como recurso del APK.
 
-## Próximo control
+## Pendientes de validación
 
-Instalar el APK en un teléfono o emulador, iniciar sesión con una cuenta autorizada para la evaluación y documentar el dispositivo, las pantallas y el resultado. Completar ese registro después de ejecutar la prueba.
+Corregir la respuesta o el modelo de autenticación y repetir las pruebas instrumentadas. Después, instalar el APK publicado en un teléfono o emulador, probar con una cuenta autorizada para la evaluación y registrar el dispositivo, las pantallas y el resultado. La prueba de interfaz en producción y la revisión en un teléfono físico siguen pendientes.
