@@ -4,7 +4,7 @@ Aplicación Android nativa hecha en Java. El código móvil está en una carpeta
 
 ## Funciones
 
-La app permite iniciar sesión y consultar el panel, los productos, los clientes y las facturas a través de la API REST de FactuFlash. El registro abre el formulario web. Desde Android no se crean, editan ni eliminan facturas.
+La app incluye pantallas de acceso y consulta del panel, productos, clientes y facturas mediante la API REST. El registro abre el formulario web. Desde Android no se crean, editan ni eliminan facturas. El CI probó el envío del token y el contrato de la API por separado; aún falta probar el WebView y el acceso desde la pantalla en un dispositivo.
 
 El inicio de sesión de esta rama incorpora la verificación Turnstile que exige la API web. La app la muestra en un WebView y envía el token junto al correo y la contraseña.
 
