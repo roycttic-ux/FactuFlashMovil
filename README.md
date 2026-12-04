@@ -38,9 +38,12 @@ La [ejecución 24 de GitHub Actions](https://github.com/roycttic-ux/FactuFlashMo
 
 La prueba no sustituye la instalación y revisión en un teléfono físico ni una prueba con una cuenta real y el servidor de producción.
 
-## Repositorios
+## Repositorios y documentación
 
 - Web y API: https://github.com/roycttic-ux/Factuflash
 - Android: https://github.com/roycttic-ux/FactuFlashMovil
+- Documentación del proyecto final: [índice de entregables y diagramas](https://github.com/roycttic-ux/Factuflash/tree/main/documentacion_final).
+
+El código Android se mantiene en este repositorio independiente. La documentación común se centraliza junto al repositorio web/API.
 
 La compatibilidad con Turnstile se integró en `main` en el commit `941ab22`.
