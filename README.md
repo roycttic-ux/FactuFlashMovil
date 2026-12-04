@@ -32,7 +32,7 @@ La versión `release` no está firmada para distribución.
 
 La app apunta por defecto a `https://factuflash.com.ar/api/v1/`. Para las pruebas locales se puede iniciar una API separada con `tools/start-test-backend.ps1`; desde un emulador se usa `http://10.0.2.2:8765/api/v1/`. La base SQLite se crea dentro de `.tools` y no es la base de producción.
 
-El CI de la rama `fix/android-turnstile-login` compila la app, ejecuta las pruebas unitarias y `lint`, y prueba el inicio de sesión y las rutas de la API con una cuenta ficticia y la clave oficial de prueba de Turnstile. [Ver ejecución](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47348732764).
+El CI de la rama `fix/android-turnstile-login` compila la app, ejecuta las pruebas unitarias y `lint`, y prueba el inicio de sesión y las rutas de la API con una cuenta ficticia y la clave oficial de prueba de Turnstile. [Ver ejecución 21 y descargar APK e informes](https://github.com/roycttic-ux/FactuFlashMovil/actions/runs/47349464056).
 
 Ese resultado no prueba el WebView de Turnstile en un teléfono, una cuenta real ni el servidor de producción. El registro del alcance y los pendientes está en [docs/VALIDACION.md](docs/VALIDACION.md).
 
