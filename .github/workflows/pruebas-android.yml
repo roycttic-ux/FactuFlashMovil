@@ -80,6 +80,23 @@ jobs:
           bash ./gradlew assembleDebug testDebugUnitTest lintDebug --no-daemon --max-workers=2 --console=plain
       - name: Probar el recorrido de la API móvil
         run: python3 factuflashmovil/tools/test-api-mobile.py
+      - name: Guardar el APK de evaluación antes de la prueba instrumentada
+        run: cp factuflashmovil/app/build/outputs/apk/debug/app-debug.apk factuflashmovil/.tools/app-debug-evaluacion.apk
+      - name: Habilitar KVM para el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Probar el acceso y las pantallas en Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: cd factuflashmovil && bash ./gradlew connectedDebugAndroidTest --no-daemon --max-workers=2 --console=plain -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA
       - name: Mostrar el registro de la API si falla la prueba
         if: failure()
         run: cat factuflashmovil/.tools/api.log
@@ -89,8 +106,9 @@ jobs:
         with:
           name: apk-y-pruebas-factuflash-movil
           path: |
-            factuflashmovil/app/build/outputs/apk/debug/app-debug.apk
+            factuflashmovil/.tools/app-debug-evaluacion.apk
             factuflashmovil/app/build/reports/tests/testDebugUnitTest/
+            factuflashmovil/app/build/reports/androidTests/connected/debug/
             factuflashmovil/app/build/reports/lint-results-debug.html
           if-no-files-found: warn
           retention-days: 30
