@@ -3,6 +3,7 @@ name: Pruebas Android
 on:
   push:
     branches:
+      - main
       - fix/android-turnstile-login
     paths:
       - '.github/workflows/pruebas-android.yml'
