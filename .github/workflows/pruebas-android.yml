@@ -33,6 +33,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
       - name: Preparar PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -75,7 +76,7 @@ jobs:
       - name: Compilar, probar y revisar la app Android
         run: |
           cd factuflashmovil
-          bash ./gradlew assembleDebug testDebugUnitTest lintDebug -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --console=plain
+          bash ./gradlew assembleDebug testDebugUnitTest lintDebug -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --max-workers=2 --console=plain
       - name: Probar el recorrido de la API móvil
         run: python3 factuflashmovil/tools/test-api-mobile.py
       - name: Mostrar el registro de la API si falla la prueba
