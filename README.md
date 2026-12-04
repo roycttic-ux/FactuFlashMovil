@@ -34,5 +34,6 @@ La compilación local terminó correctamente el 4 de diciembre de 2026 y generó
 
 ## Repositorio
 
-El código móvil debe mantenerse separado del web. Esta carpeta todavía no tiene un remoto Git de GitHub configurado. La URL pública del repositorio móvil queda pendiente hasta que se cree y publique el repositorio independiente.
+El código móvil se mantiene en un repositorio independiente del sistema web: https://github.com/roycttic-ux/FactuFlashMovil. La rama de entrega es `main`. El APK de depuración continúa disponible como artefacto local en `dist/`; no se publica como release.
+
 
