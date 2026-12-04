@@ -32,7 +32,7 @@ Las credenciales de prueba de integración son solo para la base SQLite local ai
 
 ## Verificación registrada
 
-La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` el 4 de diciembre de 2026. El APK publicado coincide con la copia local en tamaño y SHA-256. Ese día también se ejecutaron tres pruebas instrumentadas contra el backend local: una terminó correctamente y dos fallaron. La respuesta de inicio de sesión no cumplió el modelo esperado por la app y la prueba de pantallas no llegó al panel. No se verificó una cuenta real ni el servicio de producción. El detalle y los pendientes están en `docs/VALIDACION.md`.
+La compilación local completó `assembleDebug`, `testDebugUnitTest` y `lintDebug` el 4 de diciembre de 2026. El APK publicado coincide con la copia local en tamaño y SHA-256. Ese día también se ejecutaron tres pruebas instrumentadas contra el backend local: una terminó correctamente y dos fallaron. La solicitud de inicio de sesión no obtuvo una respuesta HTTP exitosa; en el código, el cliente móvil no envía `captcha_token`, que la API exige. La prueba de pantallas no llegó al panel. No se verificó una cuenta real ni el servicio de producción. El detalle y los pendientes están en `docs/VALIDACION.md`.
 
 ## Repositorio
 
