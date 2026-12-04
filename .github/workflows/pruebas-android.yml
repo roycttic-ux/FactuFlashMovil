@@ -58,7 +58,8 @@ jobs:
           echo "SESSION_DRIVER=array" >> "$GITHUB_ENV"
           echo "LOG_CHANNEL=stderr" >> "$GITHUB_ENV"
           echo "TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA" >> "$GITHUB_ENV"
-          php factuflashmovil/tools/prepare-backend.php
+      - name: Migrar y cargar datos ficticios
+        run: php factuflashmovil/tools/prepare-backend.php
       - name: Iniciar API local de prueba
         run: |
           cd sistemafacturacion/api/public
