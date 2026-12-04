@@ -65,12 +65,15 @@ jobs:
           exit 1
       - name: Compilar y probar en emulador
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
           profile: pixel_2
           disable-animations: true
+          emulator-boot-timeout: 900
           script: cd factuflashmovil && ./gradlew connectedDebugAndroidTest -PapiBaseUrl=http://10.0.2.2:8765/api/v1/ -PturnstileSiteKey=1x00000000000000000000AA --no-daemon --console=plain
       - name: Guardar informes de las pruebas
         if: always()
