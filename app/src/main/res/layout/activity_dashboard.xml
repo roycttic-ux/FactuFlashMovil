@@ -6,198 +6,396 @@
     android:orientation="vertical"
     android:background="@color/bg_base">
 
-    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp"
         android:background="@color/bg_surface">
 
-        <ImageView
-            android:layout_width="100dp"
-            android:layout_height="36dp"
-            android:src="@drawable/logo"
-            android:layout_marginRight="12dp"
-            android:scaleType="fitCenter"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvWelcome"
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            <ImageView
+                android:layout_width="104dp"
+                android:layout_height="34dp"
+                android:contentDescription="FactuFlash"
+                android:scaleType="centerCrop"
+                android:src="@drawable/logo" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/btnRefresh"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_icon_button"
+                android:clickable="true"
+                android:contentDescription="Actualizar resumen"
+                android:focusable="true"
+                android:padding="10dp"
+                android:src="@android:drawable/ic_popup_sync"
+                app:tint="@color/text_primary" />
+
+            <ImageView
+                android:id="@+id/btnLogout"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_icon_button"
+                android:clickable="true"
+                android:contentDescription="Cerrar sesión"
+                android:focusable="true"
+                android:padding="10dp"
+                android:src="@android:drawable/ic_lock_power_off"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Panel"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary"/>
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <ImageView
-            android:id="@+id/btnLogout"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@android:drawable/ic_lock_power_off"
-            app:tint="@color/text_muted"/>
+            <ImageView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:contentDescription="Avatar de FactuFlash con el rayo del logo"
+                android:src="@drawable/ic_factuflash_avatar" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvWelcome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Hola"
+                    android:textColor="@color/text_primary"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvWelcomeSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Este es el resumen de tu negocio."
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:descendantFocusability="beforeDescendants"
+        android:fillViewport="true"
+        android:focusableInTouchMode="true"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="20dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Card: Facturación del mes -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Resumen del negocio"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCurrentMonth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_month_badge"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="MES ACTUAL"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_featured"
                 android:orientation="vertical"
-                android:background="@drawable/bg_card"
-                android:padding="20dp"
-                android:layout_marginBottom="12dp">
+                android:padding="20dp">
+
+                <View
+                    android:layout_width="32dp"
+                    android:layout_height="3dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_accent_line" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FACTURACIÓN DEL MES"
+                    android:text="FACTURADO ESTE MES"
                     android:textColor="@color/text_muted"
                     android:textSize="11sp"
-                    android:layout_marginBottom="4dp"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvMonthlyTotal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="$ 0.00"
+                    android:layout_marginTop="4dp"
+                    android:text="$ 0,00"
                     android:textColor="@color/text_primary"
-                    android:textSize="32sp"
-                    android:textStyle="bold"/>
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Total en pesos argentinos"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Cards: Facturas + Productos -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="12dp">
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
 
-                <!-- Facturas -->
                 <LinearLayout
                     android:id="@+id/cardInvoices"
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_card"
-                    android:padding="16dp"
-                    android:layout_marginRight="6dp"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:minHeight="116dp"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="FACTURAS"
+                        android:text="FACTURAS EMITIDAS"
                         android:textColor="@color/text_muted"
-                        android:textSize="11sp"/>
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvInvoiceCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
                         android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="28sp"
-                        android:textStyle="bold"/>
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ver todo →"
-                        android:textColor="@color/primary"
-                        android:textSize="12sp"
-                        android:layout_marginTop="4dp"/>
+                        android:layout_marginTop="1dp"
+                        android:text="Historial completo"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
-                <!-- Productos -->
                 <LinearLayout
                     android:id="@+id/cardProducts"
                     android:layout_width="0dp"
-                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
                     android:background="@drawable/bg_card"
-                    android:padding="16dp"
-                    android:layout_marginLeft="6dp"
                     android:clickable="true"
-                    android:focusable="true">
+                    android:focusable="true"
+                    android:minHeight="116dp"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="PRODUCTOS"
                         android:textColor="@color/text_muted"
-                        android:textSize="11sp"/>
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvProductCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
                         android:text="0"
                         android:textColor="@color/text_primary"
                         android:textSize="28sp"
-                        android:textStyle="bold"/>
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ver todo →"
-                        android:textColor="@color/primary"
-                        android:textSize="12sp"
-                        android:layout_marginTop="4dp"/>
+                        android:layout_marginTop="1dp"
+                        android:text="En el catálogo"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Card: Alertas de stock -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_marginBottom="20dp"
                 android:background="@drawable/bg_card"
-                android:padding="20dp"
-                android:layout_marginBottom="12dp">
+                android:orientation="vertical"
+                android:padding="18dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="ALERTAS DE STOCK BAJO"
-                    android:textColor="@color/text_muted"
-                    android:textSize="11sp"
-                    android:layout_marginBottom="4dp"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="STOCK PARA REVISAR"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLowStockRatio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0% del catálogo"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvLowStock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0 productos"
+                    android:layout_marginTop="7dp"
+                    android:text="0"
                     android:textColor="@color/warning"
-                    android:textSize="24sp"
-                    android:textStyle="bold"/>
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLowStockSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:text="No hay productos para revisar."
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+
+                <ProgressBar
+                    android:id="@+id/pbLowStock"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="5dp"
+                    android:layout_marginTop="14dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressBackgroundTint="@color/bg_elevated"
+                    android:progressTint="@color/warning" />
             </LinearLayout>
 
-            <!-- Accesos rápidos -->
+            <LinearLayout
+                android:id="@+id/layoutSalesByCashier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="18dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="VENTAS POR CAJA"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_month_badge"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="9dp"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
+                        android:text="ACUMULADO"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/containerSalesByCashier"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="9dp"
                 android:text="ACCESOS RÁPIDOS"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp"
-                android:layout_marginBottom="8dp"
-                android:layout_marginTop="4dp"/>
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -207,36 +405,38 @@
                 <Button
                     android:id="@+id/btnGoInvoices"
                     android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:layout_height="50dp"
                     android:backgroundTint="@color/bg_elevated"
-                    android:textColor="@color/secondary"
-                    android:text="📄 Facturas"
+                    android:text="Facturas"
                     android:textAllCaps="false"
-                    android:layout_marginRight="6dp"/>
+                    android:textColor="@color/secondary"
+                    android:textSize="13sp" />
 
                 <Button
                     android:id="@+id/btnGoProducts"
                     android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:layout_height="50dp"
                     android:backgroundTint="@color/bg_elevated"
-                    android:textColor="@color/secondary"
-                    android:text="📦 Productos"
+                    android:text="Productos"
                     android:textAllCaps="false"
-                    android:layout_marginLeft="6dp"/>
+                    android:textColor="@color/secondary"
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <Button
                 android:id="@+id/btnGoCustomers"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
                 android:backgroundTint="@color/bg_elevated"
-                android:textColor="@color/secondary"
-                android:text="👥 Clientes"
+                android:text="Clientes"
                 android:textAllCaps="false"
-                android:layout_marginTop="8dp"/>
-
+                android:textColor="@color/secondary"
+                android:textSize="13sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

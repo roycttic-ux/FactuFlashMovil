@@ -92,9 +92,6 @@ public class LoginActivity extends BaseActivity {
                             .putString("user_name", authResponse.getUser().getName())
                             .apply();
 
-                    Toast.makeText(LoginActivity.this,
-                            "¡Bienvenido " + authResponse.getUser().getName() + "!",
-                            Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(LoginActivity.this, DashboardActivity.class));
                     finish();
                 } else {

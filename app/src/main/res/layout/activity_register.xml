@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     android:background="@color/bg_base">
 
     <LinearLayout
@@ -9,23 +10,42 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="32dp">
+        android:padding="24dp">
 
         <ImageView
             android:layout_width="match_parent"
-            android:layout_height="180dp"
+            android:layout_height="150dp"
             android:src="@drawable/logo"
             android:scaleType="fitCenter"
             android:adjustViewBounds="true"
-            android:layout_marginBottom="32dp"
-            android:layout_marginHorizontal="24dp" />
+            android:layout_marginBottom="16dp"
+            android:layout_marginHorizontal="24dp"
+            android:contentDescription="FactuFlash" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Crear cuenta"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Empezá tu prueba gratis de 7 días desde el celular."
+            android:textColor="@color/text_muted"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/bg_card"
-            android:padding="24dp"
+            android:padding="22dp"
             android:elevation="4dp">
 
             <TextView
@@ -46,7 +66,9 @@
                 android:textColorHint="@color/text_muted"
                 android:hint="Juan Pérez"
                 android:inputType="textPersonName"
-                android:layout_marginBottom="16dp" />
+                android:imeOptions="actionNext"
+                android:autofillHints="name"
+                android:layout_marginBottom="14dp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -66,12 +88,56 @@
                 android:textColorHint="@color/text_muted"
                 android:hint="tu@email.com"
                 android:inputType="textEmailAddress"
-                android:layout_marginBottom="16dp" />
+                android:imeOptions="actionNext"
+                android:autofillHints="emailAddress"
+                android:layout_marginBottom="14dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="CONTRASEÑA"
+                android:text="FACTURAS POR MES (APROX.)"
+                android:textSize="12sp"
+                android:textColor="@color/text_muted"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etMonthlyInvoices"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_input"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:hint="Por ejemplo, 200"
+                android:inputType="number"
+                android:imeOptions="actionNext"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CAJAS QUE FACTURAN AL MISMO TIEMPO"
+                android:textSize="12sp"
+                android:textColor="@color/text_muted"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/etRegisters"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_input"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:hint="Por ejemplo, 1"
+                android:inputType="number"
+                android:imeOptions="actionNext"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CONTRASEÑA (MÍNIMO 6 CARACTERES)"
                 android:textSize="12sp"
                 android:textColor="@color/text_muted"
                 android:layout_marginBottom="8dp" />
@@ -86,7 +152,9 @@
                 android:textColorHint="@color/text_muted"
                 android:hint="••••••••"
                 android:inputType="textPassword"
-                android:layout_marginBottom="16dp" />
+                android:imeOptions="actionNext"
+                android:autofillHints="newPassword"
+                android:layout_marginBottom="14dp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -106,7 +174,9 @@
                 android:textColorHint="@color/text_muted"
                 android:hint="••••••••"
                 android:inputType="textPassword"
-                android:layout_marginBottom="24dp" />
+                android:imeOptions="actionDone"
+                android:autofillHints="newPassword"
+                android:layout_marginBottom="20dp" />
 
             <Button
                 android:id="@+id/btnRegisterSubmit"
@@ -114,7 +184,8 @@
                 android:layout_height="55dp"
                 android:backgroundTint="@color/primary"
                 android:textColor="@color/white"
-                android:text="Registrarse"
+                android:text="Crear cuenta gratis"
+                android:textAllCaps="false"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -123,10 +194,10 @@
             android:id="@+id/btnBackLogin"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="14dp"
             android:background="@android:color/transparent"
             android:textColor="@color/text_muted"
-            android:text="Ya tengo cuenta. Volver a iniciar sesión"
+            android:text="Ya tengo cuenta. Iniciar sesión"
             android:textAllCaps="false" />
 
     </LinearLayout>

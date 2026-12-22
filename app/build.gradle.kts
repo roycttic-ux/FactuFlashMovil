@@ -18,7 +18,8 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "API_BASE_URL", '"'.toString() + providers.gradleProperty("apiBaseUrl").getOrElse("https://factuflash.com.ar/api/v1/") + '"')
-        buildConfigField("String", "TURNSTILE_SITE_KEY", '"'.toString() + providers.gradleProperty("turnstileSiteKey").getOrElse("0x4AAAAAADAO6Zi2lqnvj_gb") + '"')
+        buildConfigField("String", "TURNSTILE_SITE_KEY", '"'.toString() + providers.gradleProperty("turnstileSiteKey").getOrElse("0x4AAAAAAGoNv7IZPIzVoHB4") + '"')
+        buildConfigField("String", "TURNSTILE_PAGE_URL", '"'.toString() + providers.gradleProperty("turnstilePageUrl").getOrElse("https://factuflash.com.ar/") + '"')
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -1,27 +1,39 @@
 package com.example.myapplication.network;
 
-public class RegisterRequest {
-    private String name;
-    private String email;
-    private String password;
-    private String password_confirmation;
-    private String captcha_token;
+import com.google.gson.annotations.SerializedName;
 
-    public RegisterRequest(String name, String email, String password, String password_confirmation, String captchaToken) {
+public class RegisterRequest {
+    @SerializedName("name")
+    private final String name;
+    @SerializedName("email")
+    private final String email;
+    @SerializedName("password")
+    private final String password;
+    @SerializedName("password_confirmation")
+    private final String passwordConfirmation;
+    @SerializedName("captcha_token")
+    private final String captchaToken;
+    @SerializedName("expected_monthly_invoices")
+    private final int expectedMonthlyInvoices;
+    @SerializedName("simultaneous_registers")
+    private final int simultaneousRegisters;
+
+    public RegisterRequest(String name, String email, String password, String passwordConfirmation,
+                           String captchaToken, int expectedMonthlyInvoices, int simultaneousRegisters) {
         this.name = name;
         this.email = email;
         this.password = password;
-        this.password_confirmation = password_confirmation;
-        this.captcha_token = captchaToken;
+        this.passwordConfirmation = passwordConfirmation;
+        this.captchaToken = captchaToken;
+        this.expectedMonthlyInvoices = expectedMonthlyInvoices;
+        this.simultaneousRegisters = simultaneousRegisters;
     }
 
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
     public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
     public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
-    public String getPasswordConfirmation() { return password_confirmation; }
-    public void setPasswordConfirmation(String password_confirmation, String captchaToken) { this.password_confirmation = password_confirmation; }
-    public String getCaptchaToken() { return captcha_token; }
+    public String getPasswordConfirmation() { return passwordConfirmation; }
+    public String getCaptchaToken() { return captchaToken; }
+    public int getExpectedMonthlyInvoices() { return expectedMonthlyInvoices; }
+    public int getSimultaneousRegisters() { return simultaneousRegisters; }
 }
