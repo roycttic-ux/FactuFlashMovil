@@ -5,6 +5,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -22,6 +23,8 @@ public class RegisterActivity extends BaseActivity {
     private EditText etName, etEmail, etPassword, etPasswordConfirm;
     private EditText etMonthlyInvoices, etRegisters;
     private Button btnRegisterSubmit;
+    private CheckBox cbAcceptTerms;
+    private static final String TERMS_URL = "https://factuflash.com.ar/app/#/terminos";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -35,8 +38,16 @@ public class RegisterActivity extends BaseActivity {
         etMonthlyInvoices = findViewById(R.id.etMonthlyInvoices);
         etRegisters = findViewById(R.id.etRegisters);
         btnRegisterSubmit = findViewById(R.id.btnRegisterSubmit);
+        cbAcceptTerms = findViewById(R.id.cbAcceptTerms);
 
         btnRegisterSubmit.setOnClickListener(v -> validateAndRegister());
+        findViewById(R.id.tvReadTerms).setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(TERMS_URL)));
+            } catch (android.content.ActivityNotFoundException exception) {
+                Toast.makeText(this, "No encontramos una aplicación para abrir los términos.", Toast.LENGTH_LONG).show();
+            }
+        });
         findViewById(R.id.btnBackLogin).setOnClickListener(v -> finish());
     }
 
@@ -64,6 +75,11 @@ public class RegisterActivity extends BaseActivity {
         if (!password.equals(passwordConfirm)) {
             etPasswordConfirm.setError("Las contraseñas no coinciden.");
             etPasswordConfirm.requestFocus();
+            return;
+        }
+        if (!cbAcceptTerms.isChecked()) {
+            cbAcceptTerms.setError("Aceptá los términos para crear la cuenta.");
+            cbAcceptTerms.requestFocus();
             return;
         }
 
@@ -126,7 +142,7 @@ public class RegisterActivity extends BaseActivity {
         setSubmitting(true, "Creando cuenta...");
         ApiService api = ApiClient.getClient().create(ApiService.class);
         Call<AuthResponse> call = track(api.register(new RegisterRequest(
-                name, email, password, passwordConfirm, captchaToken, monthlyInvoices, registers)));
+                name, email, password, passwordConfirm, captchaToken, monthlyInvoices, registers, true)));
 
         call.enqueue(new Callback<AuthResponse>() {
             @Override

@@ -17,9 +17,12 @@ public class RegisterRequest {
     private final int expectedMonthlyInvoices;
     @SerializedName("simultaneous_registers")
     private final int simultaneousRegisters;
+    @SerializedName("terms_accepted")
+    private final boolean termsAccepted;
 
     public RegisterRequest(String name, String email, String password, String passwordConfirmation,
-                           String captchaToken, int expectedMonthlyInvoices, int simultaneousRegisters) {
+                           String captchaToken, int expectedMonthlyInvoices, int simultaneousRegisters,
+                           boolean termsAccepted) {
         this.name = name;
         this.email = email;
         this.password = password;
@@ -27,6 +30,7 @@ public class RegisterRequest {
         this.captchaToken = captchaToken;
         this.expectedMonthlyInvoices = expectedMonthlyInvoices;
         this.simultaneousRegisters = simultaneousRegisters;
+        this.termsAccepted = termsAccepted;
     }
 
     public String getName() { return name; }
@@ -36,4 +40,5 @@ public class RegisterRequest {
     public String getCaptchaToken() { return captchaToken; }
     public int getExpectedMonthlyInvoices() { return expectedMonthlyInvoices; }
     public int getSimultaneousRegisters() { return simultaneousRegisters; }
+    public boolean isTermsAccepted() { return termsAccepted; }
 }

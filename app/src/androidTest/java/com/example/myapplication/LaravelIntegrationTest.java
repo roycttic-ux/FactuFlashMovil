@@ -30,6 +30,15 @@ public class LaravelIntegrationTest {
         }
         throw new AssertionError("No apareció: "+text,last);
     }
+    private void awaitView(int id) throws Exception {
+        long end=System.currentTimeMillis()+20000;
+        Throwable last=null;
+        while(System.currentTimeMillis()<end) {
+            try { onView(withId(id)).check(matches(isDisplayed())); return; }
+            catch (androidx.test.espresso.NoMatchingViewException | AssertionError e) { last=e; Thread.sleep(200); }
+        }
+        throw new AssertionError("No apareció la vista con id "+id,last);
+    }
     @Test public void actualLaravelAuthenticationAndRevocation() throws Exception {
         requireLocalBackend();
         ApiService api=ApiClient.getClient().create(ApiService.class);
@@ -69,7 +78,7 @@ public class LaravelIntegrationTest {
         awaitText("No hay registros. Toca para actualizar.");
         androidx.test.espresso.Espresso.pressBack();
         onView(withId(R.id.btnLogout)).perform(click());
-        onView(withId(R.id.btnLogin)).check(matches(isDisplayed()));
+        awaitView(R.id.btnLogin);
         assertEquals("",context.getSharedPreferences("factuflash_prefs",Context.MODE_PRIVATE).getString("token",""));
         onView(withId(R.id.btnRegister)).perform(scrollTo(),click());
         awaitText("Abrir registro seguro");
