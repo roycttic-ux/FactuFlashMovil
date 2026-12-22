@@ -156,6 +156,7 @@ public class RegisterActivity extends BaseActivity {
                             .putString("token", auth.getToken())
                             .putString("user_name", auth.getUser().getName())
                             .putString("user_email", auth.getUser().getEmail())
+                            .putString("user_role", auth.getUser().getRole())
                             .apply();
 
                     Toast.makeText(RegisterActivity.this, "Cuenta creada. Ya podés usar FactuFlash.", Toast.LENGTH_SHORT).show();
